@@ -1,0 +1,42 @@
+/*
+ * Styling for translations injected into the GitHub page. All classes are
+ * prefixed with gst- to avoid collisions. The floating widget itself lives in
+ * a shadow root and is styled separately inside src/content.js.
+ */
+.gst-bilingual {
+  display: block;
+  box-sizing: border-box;
+  margin: 0.42em 0 0.12em;
+  padding: 0.32em 0.68em;
+  border-left: 2px solid var(--borderColor-accent-emphasis, #0969da);
+  border-radius: 0 5px 5px 0;
+  background: color-mix(in srgb, var(--bgColor-accent-muted, #ddf4ff) 58%, transparent);
+  color: var(--fgColor-default, #1f2328);
+  font-family: inherit;
+  font-size: 0.95em;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.62;
+  letter-spacing: normal;
+  text-align: left;
+  text-decoration: none;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.gst-bilingual .gst-inline-code {
+  padding: 0.1em 0.34em;
+  border-radius: 4px;
+  background: var(--bgColor-muted, rgba(175, 184, 193, 0.2));
+  color: inherit;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.9em;
+  font-weight: 400;
+}
+
+@media print {
+  .gst-bilingual {
+    background: transparent;
+  }
+}

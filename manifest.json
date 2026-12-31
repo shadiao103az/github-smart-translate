@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub 智能译",
+  "short_name": "GitHub 智能译",
+  "version": "1.0.0",
+  "description": "为 github.com 提供智能翻译：长文双语对照，短标签原地翻译。零配置免费优先，也支持 DeepSeek API。",
+  "minimum_chrome_version": "109",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "GitHub 智能译",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://github.com/*",
+    "https://edge.microsoft.com/*",
+    "https://api.mymemory.translated.net/*",
+    "https://api.deepseek.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background.mjs",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["src/content.js"],
+      "css": ["src/content.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

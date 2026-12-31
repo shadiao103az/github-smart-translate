@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub 智能译</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="hero">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5h9M8.5 3v2c0 4.2-2.6 8-5 10M5 9c1.6 3.2 4.1 5.9 8 7" />
+              <path d="M14 20l4.2-10L22 20M15.5 17h5.2" />
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <h1>GitHub 智能译</h1>
+            <p>长文双语对照，短标签原地翻译</p>
+          </div>
+        </div>
+        <span class="scope-pill" title="扩展只会在 github.com 页面上运行">仅 github.com</span>
+      </header>
+
+      <section class="card" aria-labelledby="heading-mode">
+        <div class="section-head">
+          <h2 id="heading-mode">翻译方式</h2>
+          <span class="mode-badge">智能模式</span>
+        </div>
+        <p class="mode-note">
+          长段落、评论与 README 正文保留原文并在下方追加译文；导航、按钮等短标签直接原地替换。代码与 diff 不会被改动。
+        </p>
+        <label class="field">
+          <span class="field-label">目标语言</span>
+          <span class="select-wrap">
+            <select id="targetLang" aria-label="目标语言"></select>
+          </span>
+        </label>
+      </section>
+
+      <section class="card" aria-labelledby="heading-provider">
+        <div class="section-head">
+          <h2 id="heading-provider">翻译引擎</h2>
+          <span class="section-hint">默认无需任何配置</span>
+        </div>
+        <div class="provider-grid" role="radiogroup" aria-labelledby="heading-provider">
+          <label class="provider-card">
+            <input type="radio" name="provider" id="providerFree" value="free" checked />
+            <span class="provider-content">
+              <span class="provider-top">
+                <span class="provider-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" />
+                    <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z" />
+                  </svg>
+                </span>
+                <span class="provider-title">免费翻译</span>
+                <span class="recommend-tag">推荐</span>
+                <span class="radio-dot" aria-hidden="true"></span>
+              </span>
+              <span class="provider-desc">零配置、免注册。优先使用微软 Edge 免费接口，失败时自动切换 MyMemory。</span>
+            </span>
+          </label>
+          <label class="provider-card">
+            <input type="radio" name="provider" id="providerDeepSeek" value="deepseek" />
+            <span class="provider-content">
+              <span class="provider-top">
+                <span class="provider-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l7.5 4.3v8.6L12 20.2l-7.5-4.3V7.3L12 3z" />
+                    <path d="M9 9.5h6M9.8 9.5v4M8.6 14.5h4.2M14 12.5l2 2-2 2" />
+                  </svg>
+                </span>
+                <span class="provider-title">DeepSeek API</span>
+                <span class="radio-dot" aria-hidden="true"></span>
+              </span>
+              <span class="provider-desc">使用你自己的 DeepSeek Key，译文更自然流畅，按量计费。</span>
+            </span>
+          </label>
+        </div>
+
+        <p id="freeHint" class="provider-hint">
+          免费服务由第三方提供，可能存在限流或每日额度；不需要填写任何 Key。
+        </p>
+
+        <div id="dsFields" class="ds-fields" hidden>
+          <label class="field" for="apiKey">
+            <span class="field-label">
+              <span>DeepSeek API Key</span>
+              <a class="link" href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">获取 Key ↗</a>
+            </span>
+            <span class="secret-wrap">
+              <input id="apiKey" type="password" placeholder="sk-…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="keyHelp" />
+              <button id="toggleKey" class="reveal-btn" type="button" aria-label="显示 API Key">显示</button>
+            </span>
+            <span id="keyHelp" class="field-help">Key 仅保存在本机扩展存储中，由后台直接请求 DeepSeek，不会注入到 GitHub 网页。</span>
+          </label>
+          <label class="field" for="model">
+            <span class="field-label">模型</span>
+            <input id="model" type="text" list="modelOptions" value="deepseek-chat" placeholder="deepseek-chat" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" />
+            <datalist id="modelOptions">
+              <option value="deepseek-chat"></option>
+            </datalist>
+            <span class="field-help">默认使用 deepseek-chat，也可以填写账号可用的其他模型名称。</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="card card-compact">
+        <label class="toggle-row">
+          <span class="toggle-copy">
+            <span class="toggle-title">自动翻译 GitHub</span>
+            <span class="toggle-desc">打开或切换 GitHub 页面时自动开始，关闭时仍可点击右下角按钮手动翻译。</span>
+          </span>
+          <input id="autoTranslate" class="switch" type="checkbox" aria-label="自动翻译 GitHub" />
+        </label>
+      </section>
+
+      <div class="actions">
+        <button id="saveBtn" class="btn btn-primary" type="button">保存并应用</button>
+        <button id="testBtn" class="btn btn-secondary" type="button">测试翻译</button>
+      </div>
+      <div id="statusMsg" class="status-msg" role="status" aria-live="polite" hidden></div>
+
+      <footer class="footer">
+        <span id="cacheInfo" class="cache-info">翻译缓存：读取中…</span>
+        <button id="clearCache" class="text-btn" type="button">清除缓存</button>
+      </footer>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
